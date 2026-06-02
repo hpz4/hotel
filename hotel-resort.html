@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurélia Resort & Spa — Where Heaven Meets Earth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sand: #F5EDD8;
+    --sand-dark: #E8D9B8;
+    --gold: #B8963E;
+    --gold-light: #D4AF6A;
+    --bronze: #8C6A2F;
+    --deep: #1A1208;
+    --charcoal: #2E2416;
+    --warm-white: #FBF8F2;
+    --muted: #7A6A52;
+    --forest: #2D4A35;
+    --forest-light: #3D6347;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: transparent;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26, 18, 8, 0.95);
+    padding: 1rem 4rem;
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--warm-white);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold-light); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(251,248,242,0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold-light);
+    padding: 0.65rem 1.6rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    background:
+      linear-gradient(to bottom, rgba(26,18,8,0.3) 0%, rgba(26,18,8,0.1) 40%, rgba(26,18,8,0.55) 100%),
+      url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1800&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease both 0.3s;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    max-width: 800px;
+    animation: fadeUp 1s ease both 0.5s;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 200;
+    letter-spacing: 0.12em;
+    color: rgba(251,248,242,0.75);
+    margin-top: 1.5rem;
+    animation: fadeUp 1s ease both 0.7s;
+  }
+  .hero-actions {
+    display: flex; gap: 1.5rem; margin-top: 3rem;
+    animation: fadeUp 1s ease both 0.9s;
+  }
+  .btn-primary {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold-light);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    background: transparent;
+    border: 1px solid rgba(251,248,242,0.5);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeUp 1s ease both 1.2s;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(251,248,242,0.5);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold-light), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* BOOKING BAR */
+  .booking-bar {
+    background: var(--deep);
+    padding: 0;
+    display: flex;
+    position: relative;
+    z-index: 10;
+  }
+  .booking-field {
+    flex: 1;
+    padding: 1.6rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .booking-field:hover { background: rgba(255,255,255,0.04); }
+  .booking-field label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .booking-field input, .booking-field select {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--warm-white);
+    width: 100%;
+    cursor: pointer;
+  }
+  .booking-field select option { background: var(--deep); color: var(--warm-white); }
+  .booking-submit {
+    background: var(--gold);
+    border: none;
+    padding: 0 3rem;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .booking-submit:hover { background: var(--gold-light); }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--charcoal);
+  }
+  .section-title em { font-style: italic; color: var(--forest); }
+
+  /* INTRO */
+  .intro { max-width: 1400px; margin: 0 auto; }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+  .intro-text p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .intro-text .lead {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--charcoal);
+    margin-bottom: 2rem;
+  }
+  .intro-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;
+  }
+  .stat-item { border-left: 2px solid var(--gold-light); padding-left: 1.2rem; }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+  .intro-image {
+    position: relative;
+  }
+  .intro-image img {
+    width: 100%; height: 580px; object-fit: cover;
+    display: block;
+  }
+  .intro-image-accent {
+    position: absolute;
+    bottom: -2rem; left: -2rem;
+    width: 200px; height: 200px;
+    background: var(--sand);
+    z-index: -1;
+  }
+  .award-badge {
+    position: absolute;
+    top: 2rem; right: -1.5rem;
+    background: var(--deep);
+    color: var(--gold-light);
+    padding: 1.5rem;
+    text-align: center;
+    width: 110px;
+  }
+  .award-badge .award-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    display: block;
+  }
+  .award-badge .award-text {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.3rem;
+    color: rgba(212,175,106,0.7);
+  }
+
+  /* ROOMS */
+  .rooms-section {
+    background: var(--deep);
+    color: var(--warm-white);
+    max-width: 100%;
+    padding: 6rem 4rem;
+  }
+  .rooms-section .section-title { color: var(--warm-white); }
+  .rooms-section .section-title em { color: var(--gold-light); }
+  .rooms-section .section-eyebrow { color: var(--gold); }
+  .rooms-header {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+  .rooms-grid {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .room-card { position: relative; overflow: hidden; cursor: pointer; }
+  .room-card img {
+    width: 100%; height: 420px; object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .room-card:hover img { transform: scale(1.04); }
+  .room-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.85) 0%, rgba(26,18,8,0.1) 60%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+  .room-card:hover .room-overlay {
+    background: linear-gradient(to top, rgba(26,18,8,0.92) 0%, rgba(26,18,8,0.3) 60%);
+  }
+  .room-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .room-name {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.2;
+  }
+  .room-detail {
+    display: flex; align-items: center; gap: 1.5rem; margin-top: 0.8rem;
+  }
+  .room-detail span {
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: rgba(251,248,242,0.6);
+    letter-spacing: 0.1em;
+  }
+  .room-price {
+    margin-top: 0.8rem;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--gold-light);
+  }
+  .room-price small {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    color: rgba(251,248,242,0.4);
+    margin-left: 0.3rem;
+  }
+  .room-cta {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-light);
+    padding-bottom: 2px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .room-card:hover .room-cta { opacity: 1; transform: translateY(0); }
+
+  /* EXPERIENCES */
+  .experiences { max-width: 1400px; margin: 0 auto; }
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3.5rem;
+  }
+  .exp-card {
+    text-align: center; padding: 2.5rem 1.5rem;
+    border: 1px solid var(--sand-dark);
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .exp-card:hover { border-color: var(--gold-light); transform: translateY(-4px); }
+  .exp-icon {
+    font-size: 2.5rem; margin-bottom: 1.2rem; display: block;
+    filter: grayscale(0.3);
+  }
+  .exp-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.8rem;
+  }
+  .exp-desc {
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* DINING */
+  .dining-section {
+    background: var(--sand);
+    max-width: 100%;
+    padding: 6rem 4rem;
+  }
+  .dining-inner { max-width: 1400px; margin: 0 auto; }
+  .dining-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3.5rem;
+  }
+  .dining-card { position: relative; overflow: hidden; }
+  .dining-card img {
+    width: 100%; height: 350px; object-fit: cover; display: block;
+    transition: transform 0.5s;
+  }
+  .dining-card:hover img { transform: scale(1.03); }
+  .dining-info { padding: 2rem 0 1rem; }
+  .dining-cuisine {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .dining-name {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-top: 0.3rem;
+  }
+  .dining-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-top: 0.8rem;
+  }
+
+  /* SPA */
+  .spa-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 700px;
+  }
+  .spa-image {
+    background: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&q=80') center/cover;
+  }
+  .spa-content {
+    background: var(--forest);
+    padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .spa-content .section-eyebrow { color: rgba(212,175,106,0.8); }
+  .spa-content .section-title { color: var(--warm-white); }
+  .spa-content .section-title em { color: var(--gold-light); font-style: italic; }
+  .spa-content p {
+    font-size: 0.9rem;
+    font-weight: 200;
+    line-height: 1.9;
+    color: rgba(251,248,242,0.65);
+    margin-top: 1.5rem;
+    max-width: 480px;
+  }
+  .spa-treatments {
+    display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem;
+  }
+  .spa-treatment {
+    display: flex; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1rem;
+    gap: 1.5rem;
+  }
+  .spa-treatment-name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--warm-white);
+    flex: 1;
+  }
+  .spa-treatment-duration {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: rgba(251,248,242,0.4);
+  }
+  .spa-treatment-price {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--gold-light);
+    min-width: 60px;
+    text-align: right;
+  }
+  .btn-spa {
+    display: inline-block;
+    margin-top: 2.5rem;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--forest);
+    background: var(--gold-light);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    align-self: flex-start;
+    transition: background 0.2s;
+  }
+  .btn-spa:hover { background: var(--gold); }
+
+  /* GALLERY */
+  .gallery-section { padding: 0; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 300px 300px;
+    gap: 3px;
+  }
+  .gallery-item { overflow: hidden; position: relative; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.5s;
+    filter: brightness(0.92);
+  }
+  .gallery-item:hover img { transform: scale(1.05); filter: brightness(1); }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    background: var(--deep);
+    padding: 6rem 4rem;
+    text-align: center;
+  }
+  .testimonials-section .section-eyebrow { color: var(--gold); }
+  .testimonials-section .section-title { color: var(--warm-white); }
+  .testimonials-section .section-title em { color: var(--gold-light); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    max-width: 1200px; margin: 3.5rem auto 0;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 2.5rem;
+    text-align: left;
+  }
+  .testimonial-stars { color: var(--gold-light); font-size: 0.85rem; margin-bottom: 1.2rem; }
+  .testimonial-text {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(251,248,242,0.75);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .testimonial-location {
+    font-size: 0.65rem;
+    color: rgba(251,248,242,0.3);
+    margin-top: 0.2rem;
+  }
+
+  /* LOCATION */
+  .location-section { max-width: 1400px; margin: 0 auto; }
+  .location-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center; margin-top: 3.5rem;
+  }
+  .location-map {
+    background:
+      url('https://images.unsplash.com/photo-1546484458-6904289cd4f0?w=800&q=80') center/cover;
+    height: 500px;
+    position: relative;
+  }
+  .map-pin {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px; height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px rgba(184,150,62,0.3);
+  }
+  .location-info h3 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .location-detail {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--sand-dark);
+  }
+  .location-detail-icon { font-size: 1.3rem; color: var(--gold); flex-shrink: 0; }
+  .location-detail-content {}
+  .location-detail-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .location-detail-text {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.5;
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--gold);
+    padding: 4rem;
+    text-align: center;
+  }
+  .newsletter h2 {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--deep);
+    margin-bottom: 0.5rem;
+  }
+  .newsletter p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(26,18,8,0.65);
+    margin-bottom: 2rem;
+  }
+  .newsletter-form {
+    display: flex; gap: 0; max-width: 480px; margin: 0 auto;
+  }
+  .newsletter-form input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    background: var(--deep);
+    color: var(--warm-white);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: rgba(251,248,242,0.3); }
+  .newsletter-form button {
+    padding: 1rem 2rem;
+    background: var(--deep);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: none;
+    color: var(--gold-light);
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: var(--charcoal); }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    padding: 5rem 4rem 2.5rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem;
+    max-width: 1400px; margin: 0 auto;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand .nav-logo { font-size: 1.8rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p {
+    font-size: 0.8rem; font-weight: 200; line-height: 1.8;
+    color: rgba(251,248,242,0.4); max-width: 280px;
+  }
+  .footer-social { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: rgba(251,248,242,0.5);
+    text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-col ul a {
+    font-size: 0.82rem;
+    font-weight: 200;
+    color: rgba(251,248,242,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--warm-white); }
+  .footer-bottom {
+    max-width: 1400px; margin: 0 auto;
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 0.7rem;
+    color: rgba(251,248,242,0.25);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Aurélia<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#rooms">Accommodations</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#dining">Dining</a></li>
+    <li><a href="#spa">Spa & Wellness</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Reserve Now</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <p class="hero-eyebrow">Maldives · Indian Ocean</p>
+  <h1>Where <em>Heaven</em><br>Meets the Sea</h1>
+  <p class="hero-sub">An overwater sanctuary for those who seek the extraordinary</p>
+  <div class="hero-actions">
+    <a href="#booking" class="btn-primary">Book Your Escape</a>
+    <a href="#rooms" class="btn-ghost">Explore Villas</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Booking Bar -->
+<div class="booking-bar" id="booking">
+  <div class="booking-field">
+    <label>Arrival</label>
+    <input type="date" value="2025-03-10">
+  </div>
+  <div class="booking-field">
+    <label>Departure</label>
+    <input type="date" value="2025-03-17">
+  </div>
+  <div class="booking-field">
+    <label>Guests</label>
+    <select>
+      <option>2 Adults</option>
+      <option>2 Adults, 1 Child</option>
+      <option>2 Adults, 2 Children</option>
+      <option>4 Adults</option>
+    </select>
+  </div>
+  <div class="booking-field">
+    <label>Villa Type</label>
+    <select>
+      <option>Any Villa</option>
+      <option>Water Villa</option>
+      <option>Beach Pool Villa</option>
+      <option>Two-Bedroom Suite</option>
+      <option>Presidential Villa</option>
+    </select>
+  </div>
+  <button class="booking-submit">Check Availability</button>
+</div>
+
+<!-- Intro -->
+<section style="padding: 7rem 4rem;" class="reveal">
+  <div class="intro">
+    <p class="section-eyebrow">Our Philosophy</p>
+    <h2 class="section-title">A Place of <em>Timeless</em> Luxury</h2>
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p class="lead">Nestled among 64 pristine lagoons in the heart of the Indian Ocean, Aurélia Resort offers an unrivalled sanctuary where nature's magnificence and human artistry coexist in perfect harmony.</p>
+        <p>Each villa is designed to dissolve the boundary between interior and the ocean — floor-to-ceiling glass, private infinity pools suspended over turquoise waters, and the gentle rhythm of the sea as your constant companion.</p>
+        <p>Our philosophy is simple: true luxury is not abundance, but presence. The presence of beauty, of care, and of an environment so extraordinary it transforms you.</p>
+        <div class="intro-stats">
+          <div class="stat-item">
+            <div class="stat-number">84</div>
+            <div class="stat-label">Private Water Villas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">6★</div>
+            <div class="stat-label">Forbes Travel Rating</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3.2km</div>
+            <div class="stat-label">Of Private Reef</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Culinary Concepts</div>
+          </div>
+        </div>
+      </div>
+      <div class="intro-image">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=700&q=80" alt="Resort aerial view">
+        <div class="intro-image-accent"></div>
+        <div class="award-badge">
+          <span class="award-num">#1</span>
+          <span class="award-text">Best Resort Asia Pacific 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rooms -->
+<section class="rooms-section" id="rooms">
+  <div class="rooms-header">
+    <div>
+      <p class="section-eyebrow">Accommodations</p>
+      <h2 class="section-title">Your <em>Private</em> Sanctuary</h2>
+    </div>
+    <a href="#" style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color: var(--gold-light); text-decoration:none; border-bottom: 1px solid var(--gold-light); padding-bottom:2px;">View All Villas</a>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1439130490301-25e322d88054?w=700&q=80" alt="Water Villa">
+      <div class="room-overlay">
+        <p class="room-tag">Signature Villa</p>
+        <h3 class="room-name">Lagoon<br>Water Villa</h3>
+        <div class="room-detail">
+          <span>190 m²</span>
+          <span>1 King Bed</span>
+          <span>Private Pool</span>
+        </div>
+        <div class="room-price">From $1,480 <small>/ night</small></div>
+        <a href="#" class="room-cta">Reserve This Villa →</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80" alt="Beach Villa">
+      <div class="room-overlay">
+        <p class="room-tag">Premier Villa</p>
+        <h3 class="room-name">Beach Pool<br>Villa</h3>
+        <div class="room-detail">
+          <span>320 m²</span>
+          <span>1 King Bed</span>
+          <span>Beach Access</span>
+        </div>
+        <div class="room-price">From $2,100 <small>/ night</small></div>
+        <a href="#" class="room-cta">Reserve This Villa →</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80" alt="Presidential Villa">
+      <div class="room-overlay">
+        <p class="room-tag">Presidential</p>
+        <h3 class="room-name">Grand Ocean<br>Residence</h3>
+        <div class="room-detail">
+          <span>820 m²</span>
+          <span>3 Bedrooms</span>
+          <span>Butler Service</span>
+        </div>
+        <div class="room-price">From $8,900 <small>/ night</small></div>
+        <a href="#" class="room-cta">Reserve This Villa →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experiences -->
+<section style="padding: 6rem 4rem;" class="reveal" id="experiences">
+  <div class="experiences">
+    <p class="section-eyebrow">Curated Experiences</p>
+    <h2 class="section-title">Beyond the <em>Extraordinary</em></h2>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <span class="exp-icon">🤿</span>
+        <h3 class="exp-title">Marine Discovery</h3>
+        <p class="exp-desc">Guided dives through our private coral reef with resident marine biologists. Manta rays, sea turtles and rare species await.</p>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">🛥️</span>
+        <h3 class="exp-title">Sunset Cruises</h3>
+        <p class="exp-desc">Board our private dhoni yacht at dusk for an unforgettable horizon — champagne, canapés, and the Indian Ocean all to yourself.</p>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">🧘</span>
+        <h3 class="exp-title">Overwater Yoga</h3>
+        <p class="exp-desc">Begin your mornings with a sunrise yoga session on your private deck, guided by our resident wellness masters.</p>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">🌊</span>
+        <h3 class="exp-title">Sandbank Picnics</h3>
+        <p class="exp-desc">A private setup on a deserted sandbank — gourmet lunch, cold rosé, and nothing but sea and sky around you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dining -->
+<section class="dining-section" id="dining">
+  <div class="dining-inner reveal">
+    <p class="section-eyebrow">Culinary Journeys</p>
+    <h2 class="section-title">Savour the <em>World</em></h2>
+    <div class="dining-grid">
+      <div class="dining-card">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Restaurant">
+        <div class="dining-info">
+          <p class="dining-cuisine">Mediterranean · Fine Dining</p>
+          <h3 class="dining-name">Coral & Salt</h3>
+          <p class="dining-desc">An open-air gastronomic experience at the water's edge. Chef Laurent Voss presents contemporary Mediterranean cuisine inspired by the ocean's daily harvest.</p>
+        </div>
+      </div>
+      <div class="dining-card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80" alt="Beach dining">
+        <div class="dining-info">
+          <p class="dining-cuisine">Pan-Asian · Sharing</p>
+          <h3 class="dining-name">Jade Pavilion</h3>
+          <p class="dining-desc">Barefoot luxury beneath the stars. An immersive journey across Asia with hand-crafted cocktails, wood-fired specialties and ceremonial sake service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Spa -->
+<div class="spa-section" id="spa">
+  <div class="spa-image"></div>
+  <div class="spa-content reveal">
+    <p class="section-eyebrow">Aurélia Spa</p>
+    <h2 class="section-title">The Art of<br><em>Restoration</em></h2>
+    <p>Our overwater spa spans 2,800 m² of pure serenity. Drawing from ancient healing wisdom and contemporary wellness science, each treatment is a ritual — personalised, transformative, and deeply restorative.</p>
+    <div class="spa-treatments">
+      <div class="spa-treatment">
+        <div>
+          <div class="spa-treatment-name">Ocean Drift Ritual</div>
+        </div>
+        <div class="spa-treatment-duration">120 min</div>
+        <div class="spa-treatment-price">$420</div>
+      </div>
+      <div class="spa-treatment">
+        <div>
+          <div class="spa-treatment-name">Royal Hammam</div>
+        </div>
+        <div class="spa-treatment-duration">90 min</div>
+        <div class="spa-treatment-price">$320</div>
+      </div>
+      <div class="spa-treatment">
+        <div>
+          <div class="spa-treatment-name">Crystal Healing Ceremony</div>
+        </div>
+        <div class="spa-treatment-duration">75 min</div>
+        <div class="spa-treatment-price">$260</div>
+      </div>
+      <div class="spa-treatment">
+        <div>
+          <div class="spa-treatment-name">Couples Sanctuary</div>
+        </div>
+        <div class="spa-treatment-duration">150 min</div>
+        <div class="spa-treatment-price">$780</div>
+      </div>
+    </div>
+    <a href="#" class="btn-spa">Book a Treatment</a>
+  </div>
+</div>
+
+<!-- Gallery -->
+<div class="gallery-section">
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=700&q=80" alt="Resort view">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=500&q=80" alt="Villa bedroom">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=500&q=80" alt="Pool deck">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=700&q=80" alt="Dining">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Beach">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1540541338537-1220569ebc5d?w=500&q=80" alt="Sunset">
+    </div>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <p class="section-eyebrow">Guest Stories</p>
+  <h2 class="section-title" style="color: var(--warm-white);">Words from Those Who <em>Stayed</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Every moment at Aurélia felt curated specifically for us. The kind of place that makes you forget time exists. We've stayed at luxury resorts across six continents — this is in a category of its own."</p>
+      <div class="testimonial-author">Jonathan & Claire M.</div>
+      <div class="testimonial-location">London, United Kingdom</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Waking up above the lagoon, watching the sunrise reflect off the water through the glass floor of our villa — it's an image I'll carry forever. The staff remembered our names before we'd even checked in."</p>
+      <div class="testimonial-author">Yuki & Hiro T.</div>
+      <div class="testimonial-location">Tokyo, Japan</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The spa at Aurélia deserves its own poetry. The Ocean Drift Ritual left me feeling twenty years younger. I booked a second treatment before my first was even finished."</p>
+      <div class="testimonial-author">Amara N.</div>
+      <div class="testimonial-location">Lagos, Nigeria</div>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section style="padding: 6rem 4rem;" id="location">
+  <div class="location-section reveal">
+    <p class="section-eyebrow">Getting Here</p>
+    <h2 class="section-title">North Malé Atoll,<br><em>Maldives</em></h2>
+    <div class="location-grid">
+      <div class="location-map">
+        <div class="map-pin"></div>
+      </div>
+      <div class="location-info">
+        <h3>Seamless Arrival,<br>from Anywhere on Earth</h3>
+        <div class="location-detail">
+          <div class="location-detail-icon">✈️</div>
+          <div class="location-detail-content">
+            <div class="location-detail-label">Seaplane Transfer</div>
+            <div class="location-detail-text">30-minute scenic seaplane from Velana International Airport. Transfers depart throughout the day and are complimentary for Presidential guests.</div>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">⛵</div>
+          <div class="location-detail-content">
+            <div class="location-detail-label">Speedboat Transfer</div>
+            <div class="location-detail-text">45-minute private speedboat for a more intimate arrival. Available 24 hours, departing on request.</div>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">🌐</div>
+          <div class="location-detail-content">
+            <div class="location-detail-label">International Connectivity</div>
+            <div class="location-detail-text">Velana International Airport connects to 40+ cities worldwide. We partner with Emirates, Singapore Airlines, and Qatar Airways.</div>
+          </div>
+        </div>
+        <div style="margin-top: 2rem;">
+          <a href="#booking" class="btn-primary">Plan Your Journey</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<div class="newsletter">
+  <h2>Stay Inspired</h2>
+  <p>Receive exclusive offers, seasonal experiences, and stories from the water's edge.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address">
+    <button>Subscribe</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Aurélia<span style="color: var(--gold-light); font-style: italic;">.</span></a>
+      <p>A sanctuary beyond compare in the heart of the Indian Ocean. 84 private water villas, 12 restaurants, and an overwater spa dedicated to transforming your world.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">fb</a>
+        <a href="#" class="social-link">tw</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Stay</h4>
+      <ul>
+        <li><a href="#">Water Villas</a></li>
+        <li><a href="#">Beach Villas</a></li>
+        <li><a href="#">Family Residences</a></li>
+        <li><a href="#">Presidential Villa</a></li>
+        <li><a href="#">Special Offers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Experience</h4>
+      <ul>
+        <li><a href="#">Dining & Bars</a></li>
+        <li><a href="#">Spa & Wellness</a></li>
+        <li><a href="#">Water Sports</a></li>
+        <li><a href="#">Excursions</a></li>
+        <li><a href="#">Weddings & Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resort</h4>
+      <ul>
+        <li><a href="#">About Aurélia</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press & Awards</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Aurélia Resort & Spa. All rights reserved. North Malé Atoll, Republic of Maldives.</p>
+    <p>Privacy Policy · Cookie Preferences · Terms of Use</p>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
